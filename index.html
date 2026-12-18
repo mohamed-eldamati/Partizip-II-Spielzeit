@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Partizip II – Spielzeit</title>
+<meta name="claude:search" content="Ein Lernspiel im Folienformat für Deutschlernende: 20 Verben, geordnet in regelmäßige Verben, Verben auf -ieren und unregelmäßige Verben, jede Gruppe in eigener Farbe. Zu jedem Infinitiv nennt die Klasse das Partizip II, dann erscheint die Lösung mit Regel und Beispielsatz. Am Ende zeigt eine Übersichtsfolie alle Verben mit Partizip II, ähnlich einer Karteikarten- oder Quiz-App.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#fff;--ink:#14181f;--mute:#7a8190;--line:#eceef2;--soft:#f5f6f8;
+--R:#2563eb;--I:#7c3aed;--U:#ea580c;--acc:var(--R)}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.4 Figtree,system-ui,sans-serif;overflow:hidden}
+button{font:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+#app{height:100dvh;display:grid;grid-template-rows:auto 1fr auto;padding:clamp(14px,2.4vh,28px) clamp(16px,3vw,48px)}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{font-weight:800;font-size:clamp(14px,1.4vw,18px);color:var(--mute)}
+.tools{display:flex;gap:10px;align-items:center}
+.count{color:var(--mute);font-weight:700;font-variant-numeric:tabular-nums;font-size:clamp(14px,1.4vw,17px)}
+.ib{width:40px;height:40px;border-radius:12px;border:1px solid var(--line);background:#fff;display:grid;place-items:center;color:var(--ink)}
+.ib:hover{background:var(--soft)}
+.ib svg{width:18px;height:18px}
+main{display:grid;place-items:center;overflow:hidden}
+.slide{width:100%;height:100%;display:grid;place-items:center;animation:in .35s ease}
+@keyframes in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+footer{display:flex;align-items:center;gap:16px}
+.steps{flex:1;display:flex;gap:4px}
+.steps i{flex:1;height:6px;border-radius:9px;background:var(--line);transition:background .3s}
+.nav{display:flex;gap:8px}
+.btn{height:48px;padding:0 22px;border-radius:14px;border:0;font-weight:800;font-size:clamp(15px,1.4vw,18px);background:var(--acc);color:#fff;transition:background .3s,transform .1s}
+.btn:active{transform:scale(.97)}
+.btn.ghost{background:var(--soft);color:var(--ink)}
+.btn:disabled{opacity:.35;cursor:default}
+</style>
+<div id="app">
+<header>
+  <div class="brand">Spielzeit · Was hast du gestern gemacht?</div>
+  <div class="tools">
+    <span class="count" id="count"></span>
+    <button class="ib" id="fs" title="Vollbild" aria-label="Vollbild"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+  </div>
+</header>
+<main id="stage"></main>
+<footer>
+  <div class="steps" id="steps"></div>
+  <div class="nav">
+    <button class="btn ghost" id="prev" aria-label="Zurück">← Zurück</button>
+    <button class="btn" id="next">Los geht's →</button>
+  </div>
+</footer>
+</div>
+
+<style>
+/* start + intro */
+.center{text-align:center;display:grid;gap:clamp(14px,3vh,30px);justify-items:center}
+.center h1{font-size:clamp(36px,6vw,84px);line-height:1.02;margin:0;font-weight:900;letter-spacing:-.025em}
+.center p{margin:0;color:var(--mute);font-size:clamp(16px,2vw,24px);max-width:36ch}
+.cats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,1.5vw,20px);width:min(980px,100%)}
+.cat{border-radius:20px;padding:clamp(14px,2.4vh,24px) 14px;color:#fff;display:grid;gap:6px;text-align:center}
+.cat b{font-size:clamp(17px,2vw,26px)}
+.cat span{font-size:clamp(13px,1.4vw,18px);opacity:.92;font-weight:600}
+.cat small{font-size:clamp(12px,1.2vw,15px);opacity:.8;font-weight:700}
+.big{font-size:clamp(14px,1.5vw,18px);font-weight:800;color:var(--acc);background:color-mix(in srgb,var(--acc) 10%,#fff);padding:8px 16px;border-radius:999px}
+.intro h1{color:var(--acc)}
+.formel{font-size:clamp(30px,5vw,68px);font-weight:900;letter-spacing:-.02em}
+.formel em{font-style:normal;color:var(--acc)}
+.list{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;max-width:900px}
+.list span{padding:8px 14px;border-radius:12px;background:var(--soft);font-weight:700;font-size:clamp(14px,1.6vw,19px)}
+/* verb */
+.verb{display:grid;justify-items:center;gap:clamp(10px,2vh,22px);text-align:center;width:min(1100px,100%)}
+.inf{font-size:clamp(52px,10vw,150px);font-weight:900;line-height:1;letter-spacing:-.03em;color:var(--ink)}
+.ask{font-size:clamp(17px,2.2vw,28px);font-weight:700;color:var(--mute)}
+.answer{display:grid;justify-items:center;gap:clamp(10px,2vh,20px);min-height:clamp(170px,32vh,320px);align-content:start}
+.reveal{height:clamp(60px,9vh,80px);padding:0 clamp(28px,3vw,44px);border-radius:20px;border:3px dashed var(--acc);background:#fff;color:var(--acc);font-weight:900;font-size:clamp(20px,2.4vw,30px)}
+.reveal:hover{background:var(--soft)}
+.pz{font-size:clamp(46px,8vw,120px);font-weight:900;line-height:1;letter-spacing:-.02em;color:var(--acc);animation:pop .45s cubic-bezier(.2,1.4,.4,1)}
+@keyframes pop{from{opacity:0;transform:scale(.85)}to{opacity:1;transform:none}}
+.pz .h{color:var(--mute);font-weight:700;margin-right:.25em;font-size:.5em}
+.pz .s{color:var(--ink)}
+.pz .v{color:var(--acc);background:color-mix(in srgb,var(--acc) 14%,#fff);border-radius:.12em}
+.rule{font-size:clamp(15px,1.8vw,22px);font-weight:700;color:var(--acc);background:color-mix(in srgb,var(--acc) 9%,#fff);padding:10px 20px;border-radius:14px;animation:in .4s .15s both}
+.ex{font-size:clamp(17px,2.1vw,27px);animation:in .4s .3s both}
+.ex b{color:var(--acc)}
+/* overview */
+.ov{width:100%;height:100%;display:grid;grid-template-rows:auto 1fr;gap:clamp(10px,1.8vh,18px)}
+.ov h2{margin:0;font-size:clamp(24px,3.4vw,42px);font-weight:900;letter-spacing:-.02em;text-align:center}
+.board{display:grid;grid-template-columns:2fr 1fr 1.4fr;gap:clamp(10px,1.4vw,20px);min-height:0}
+.box{border-radius:20px;background:color-mix(in srgb,var(--c) 6%,#fff);border:2px solid color-mix(in srgb,var(--c) 30%,#fff);display:grid;grid-template-rows:auto 1fr;overflow:hidden;min-height:0}
+.box h3{margin:0;background:var(--c);color:#fff;padding:clamp(8px,1.4vh,12px) 14px;font-size:clamp(14px,1.5vw,19px);display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.box h3 small{font-weight:600;opacity:.9}
+.items{display:grid;grid-auto-flow:column;grid-template-rows:repeat(var(--r),1fr);grid-auto-columns:minmax(0,1fr);gap:0 10px;padding:6px 10px;min-height:0}
+.it{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;border-bottom:1px solid color-mix(in srgb,var(--c) 15%,#fff);align-content:center;animation:in .4s both}
+.it .a{color:var(--mute);font-weight:700;font-size:clamp(12px,1.25vw,17px)}
+.it .b{color:var(--c);font-weight:900;font-size:clamp(16px,1.9vw,27px)}
+.it .b u{text-decoration-thickness:2px;text-underline-offset:3px}
+@media (max-width:760px){.cats{grid-template-columns:1fr}.board{grid-template-columns:1fr;overflow:auto}.items{grid-auto-flow:row;grid-template-rows:none}.it{padding:6px 0}main{overflow:auto}}
+</style>
+
+<script>
+{
+const C={
+ R:{name:'Regelmäßige Verben',rule:'ge- + Stamm + -t',col:'--R',
+    note:'Stamm auf -d / -t → ge- + Stamm + -et'},
+ I:{name:'Verben auf -ieren',rule:'kein ge- · Stamm + -t',col:'--I'},
+ U:{name:'Unregelmäßige Verben',rule:'ge- + Stamm + -en',col:'--U',
+    note:'Oft ändert sich der Vokal: e → o, ei → ie, i → u'}
+};
+// [Infinitiv, ge, Stamm (Vokalwechsel in Klammern), Endung, Kategorie, Extra-Regel, Beispiel]
+const V=[
+ ['lernen','ge','lern','t','R','','Ich habe Deutsch gelernt.'],
+ ['kochen','ge','koch','t','R','','Ich habe Nudeln gekocht.'],
+ ['lachen','ge','lach','t','R','','Wir haben viel gelacht.'],
+ ['spielen','ge','spiel','t','R','','Ich habe Fußball gespielt.'],
+ ['hören','ge','hör','t','R','','Ich habe Musik gehört.'],
+ ['üben','ge','üb','t','R','','Ich habe die Verben geübt.'],
+ ['machen','ge','mach','t','R','','Ich habe Hausaufgaben gemacht.'],
+ ['arbeiten','ge','arbeit','et','R','Stamm auf -t → Endung -et','Ich habe acht Stunden gearbeitet.'],
+ ['reden','ge','red','et','R','Stamm auf -d → Endung -et','Wir haben lange geredet.'],
+ ['antworten','ge','antwort','et','R','Stamm auf -t → Endung -et','Ich habe auf die Nachricht geantwortet.'],
+ ['telefonieren','','telefonier','t','I','','Ich habe mit meinem Freund telefoniert.'],
+ ['fotografieren','','fotografier','t','I','','Ich habe den Park fotografiert.'],
+ ['trainieren','','trainier','t','I','','Ich habe im Fitnessstudio trainiert.'],
+ ['sprechen','ge','spr(o)ch','en','U','Vokal: e → o','Ich habe mit meiner Mutter gesprochen.'],
+ ['schreiben','ge','schr(ie)b','en','U','Vokal: ei → ie','Ich habe eine E-Mail geschrieben.'],
+ ['treffen','ge','tr(o)ff','en','U','Vokal: e → o','Ich habe meine Freundin getroffen.'],
+ ['finden','ge','f(u)nd','en','U','Vokal: i → u','Ich habe mein Handy gefunden.'],
+ ['lesen','ge','les','en','U','','Ich habe ein Buch gelesen.'],
+ ['schlafen','ge','schlaf','en','U','','Ich habe lange geschlafen.'],
+ ['sehen','ge','seh','en','U','','Ich habe einen Film gesehen.']
+].map(v=>({inf:v[0],p:v[1],s:v[2],e:v[3],k:v[4],x:v[5],ex:v[6]}));
+const part=v=>v.p+v.s.replace(/[()]/g,'')+v.e;
+
+// Folienliste: Start, je Kategorie Intro + Verben, Übersicht
+const S=[{t:'start'}];
+for(const k of ['R','I','U']){S.push({t:'intro',k});V.filter(v=>v.k===k).forEach(v=>S.push({t:'verb',v,k}))}
+S.push({t:'ov'});
+const N=V.length;
+let st={i:0,shown:false};
+const $=id=>document.getElementById(id), stage=$('stage');
+$('steps').innerHTML=S.map(()=>'<i></i>').join('');
+
+const acc=k=>document.documentElement.style.setProperty('--acc',`var(${k?C[k].col:'--R'})`);
+function pz(v){
+  const s=v.s.replace(/\((.+?)\)/g,'<span class="v">$1</span>');
+  return `<div class="pz"><span class="h">hat</span>${v.p}<span class="s">${s}</span>${v.e}</div>`;
+}
+function render(){
+  const f=S[st.i];
+  $('prev').disabled=st.i===0;
+  [...$('steps').children].forEach((el,j)=>{const g=S[j];el.style.background=j<=st.i?(g.k?`var(${C[g.k].col})`:'var(--ink)'):''});
+  acc(f.k);
+  if(f.t==='start'){
+    $('count').textContent='';$('next').textContent="Los geht's →";
+    stage.innerHTML=`<div class="slide"><div class="center">
+      <h1>Wie heißt das Partizip II?</h1>
+      <p>Ihr seht den Infinitiv – ihr sagt das Partizip II.</p>
+      <div class="cats">${['R','I','U'].map(k=>`<div class="cat" style="background:var(${C[k].col})"><b>${C[k].name}</b><span>${C[k].rule}</span><small>${V.filter(v=>v.k===k).length} Verben</small></div>`).join('')}</div>
+    </div></div>`;
+    return;
+  }
+  if(f.t==='intro'){
+    const c=C[f.k], n=['R','I','U'].indexOf(f.k)+1;
+    $('count').textContent=`Teil ${n} / 3`;$('next').textContent='Start →';
+    stage.innerHTML=`<div class="slide"><div class="center intro">
+      <span class="big">Teil ${n}</span>
+      <h1>${c.name}</h1>
+      <div class="formel">hat + <em>${c.rule}</em></div>
+      ${c.note?`<p>${c.note}</p>`:''}
+      <div class="list">${V.filter(v=>v.k===f.k).map(v=>`<span>${v.inf}</span>`).join('')}</div>
+    </div></div>`;
+    return;
+  }
+  if(f.t==='ov'){
+    $('count').textContent='Übersicht';$('next').textContent='Neu starten ↺';
+    let d=0;
+    const rows={R:5,I:3,U:4};
+    stage.innerHTML=`<div class="slide"><div class="ov">
+      <h2>Alle Verben im Perfekt</h2>
+      <div class="board">${['R','I','U'].map(k=>`<div class="box" style="--c:var(${C[k].col})">
+        <h3>${C[k].name}<small>${C[k].rule}</small></h3>
+        <div class="items" style="--r:${rows[k]}">${V.filter(v=>v.k===k).map(v=>`<div class="it" style="animation-delay:${(d++)*35}ms"><span class="a">${v.inf}</span><span class="b">${v.e==='et'?part(v).slice(0,-2)+'<u>et</u>':part(v)}</span></div>`).join('')}</div>
+      </div>`).join('')}</div>
+    </div></div>`;
+    return;
+  }
+  const v=f.v, c=C[f.k], idx=V.indexOf(v)+1;
+  $('count').textContent=`${idx} / ${N}`;
+  $('next').textContent=st.shown?(st.i===S.length-2?'Zur Übersicht →':'Weiter →'):'Lösung zeigen';
+  const ex=v.ex.replace(part(v),`<b>${part(v)}</b>`).replace(/\b(habe|haben)\b/,'<b>$1</b>');
+  stage.innerHTML=`<div class="slide"><div class="verb">
+    <span class="big">${c.name}</span>
+    <div class="inf">${v.inf}</div>
+    <div class="ask">Wie heißt das Partizip II?</div>
+    <div class="answer">${st.shown?`${pz(v)}
+      <div class="rule">${c.rule}${v.x?' · '+v.x:''}</div>
+      <div class="ex">${ex}</div>`:`<button class="reveal" id="rv">Lösung zeigen</button>`}</div>
+  </div></div>`;
+  const rv=$('rv'); if(rv) rv.onclick=reveal;
+}
+const save=()=>window.claude?.hot?.snapshot?.(()=>st);
+function reveal(){st.shown=true;render();save()}
+function next(){
+  if(S[st.i].t==='verb'&&!st.shown){reveal();return}
+  st.i=st.i===S.length-1?0:st.i+1; st.shown=false; render(); save();
+}
+function prev(){ if(st.i>0){st.i--; st.shown=S[st.i].t==='verb'; render(); save();} }
+
+$('next').onclick=next; $('prev').onclick=prev;
+$('fs').onclick=async()=>{try{document.fullscreenElement?await document.exitFullscreen():await document.documentElement.requestFullscreen()}catch(e){}};
+addEventListener('keydown',e=>{
+  if(['ArrowRight',' ','Enter','PageDown'].includes(e.key)){e.preventDefault();next()}
+  else if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();prev()}
+});
+const start=d=>{if(d&&Number.isInteger(d.i)&&d.i>=0&&d.i<S.length)st={i:d.i,shown:!!d.shown};render()};
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
